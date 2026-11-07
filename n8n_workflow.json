@@ -163,8 +163,8 @@
     },
     {
       "parameters": {
-        "fromEmail": "CAMBIAME@gmail.com",
-        "toEmail": "CAMBIAME@gmail.com",
+        "fromEmail": "contacto@arenaleslibreria.com",
+        "toEmail": "marcostedesco@live.com.ar, contacto@arenaleslibreria.com, lctedesco@hotmail.com, rtedesco@tedesco.com.ar, adrianatedesco@hotmail.com",
         "subject": "={{ 'Librería Arenales · Informe de rotación · ' + new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }) }}",
         "text": "={{ $('Componer el informe').item.json.informe }}",
         "options": {
