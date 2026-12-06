@@ -233,7 +233,6 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.06;letter-spacing:-.022em;color:
 .secciones{display:flex;flex-direction:column}
 .secciones > .guirnalda{order:0}
 .secciones > .hero    {order:1}
-.secciones > .guirnalda.abajo{order:1}
 .secciones > .galeria {order:2}
 .secciones > .regalos {order:3}
 .secciones > .fiesta  {order:4}
@@ -266,7 +265,6 @@ body.fiesta-pasada .secciones > .fiesta {order:5}
 .guirnalda-defs .hoja{fill:#024228;opacity:.85}
 .guirnalda-defs .rama{stroke:#024228;fill:none;stroke-width:2;opacity:.7}
 .guirnalda-defs .baya{fill:#e95513}
-.guirnalda.abajo{transform:scaleY(-1)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .guirnalda-defs .hoja{fill:#7fb79a}
   :root:not([data-theme="light"]) .guirnalda-defs .rama{stroke:#7fb79a}
@@ -878,8 +876,6 @@ body.fiesta-pasada .secciones > .fiesta {order:5}
     <figure><img src="img/espacio/fachada.jpg" alt="Fachada de la librería con el banco delante"></figure>
   </div>
 </section>
-
-<svg class="guirnalda abajo" aria-hidden="true" hidden><rect width="100%" height="64" fill="url(#pat-guirnalda)"></rect></svg>
 
 <div class="galeria">
   <figure class="c5 fa"><img src="img/espacio/mostrador.jpg" alt="El mostrador y la mesa de novedades" loading="lazy"></figure>
