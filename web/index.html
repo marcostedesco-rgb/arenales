@@ -231,7 +231,9 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.06;letter-spacing:-.022em;color:
    mientras falte para el evento y bajar sola al día siguiente, sin mover
    nada de sitio. El marcado queda en un orden estable y legible. */
 .secciones{display:flex;flex-direction:column}
+.secciones > .guirnalda{order:0}
 .secciones > .hero    {order:1}
+.secciones > .guirnalda.abajo{order:1}
 .secciones > .galeria {order:2}
 .secciones > .regalos {order:3}
 .secciones > .fiesta  {order:4}
@@ -254,6 +256,26 @@ body.fiesta-pasada .secciones > .fiesta {order:5}
 .barra-sitio .punto{width:7px;height:7px;border-radius:50%;background:var(--fg-2);flex:0 0 auto}
 .barra-sitio .abierto .punto{background:#2e9e63}
 .barra-sitio .festivo{color:var(--naranja);font-weight:600}
+
+/* la guirnalda: un patrón SVG que se repite a lo ancho, en los colores de
+   siempre. Entra y sale con el resto de la Navidad. */
+.guirnalda-defs{position:absolute;width:0;height:0;overflow:hidden}
+.guirnalda{display:block;width:100%;height:64px;pointer-events:none}
+/* el contenido del patrón vive dentro de .guirnalda-defs, no dentro del <svg>
+   que lo pinta: se estiliza allí, y por eso no puede usar currentColor */
+.guirnalda-defs .hoja{fill:#024228;opacity:.85}
+.guirnalda-defs .rama{stroke:#024228;fill:none;stroke-width:2;opacity:.7}
+.guirnalda-defs .baya{fill:#e95513}
+.guirnalda.abajo{transform:scaleY(-1)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .guirnalda-defs .hoja{fill:#7fb79a}
+  :root:not([data-theme="light"]) .guirnalda-defs .rama{stroke:#7fb79a}
+  :root:not([data-theme="light"]) .guirnalda-defs .baya{fill:#ff8a5c}
+}
+:root[data-theme="dark"] .guirnalda-defs .hoja{fill:#7fb79a}
+:root[data-theme="dark"] .guirnalda-defs .rama{stroke:#7fb79a}
+:root[data-theme="dark"] .guirnalda-defs .baya{fill:#ff8a5c}
+@media(max-width:700px){.guirnalda{height:52px}}
 
 /* ---------- invitación al librero ---------- */
 /* Los fondos alternan a lo largo de la página — papel, fotos, crema, verde
@@ -604,6 +626,11 @@ body.fiesta-pasada .secciones > .fiesta {order:5}
     aviso.textContent = NAVIDAD.aviso;
   }
 
+  function pintarGuirnaldas() {
+    const navidad = esNavidad();
+    document.querySelectorAll('.guirnalda').forEach((g) => { g.hidden = !navidad; });
+  }
+
   function pintarRegalos() {
     const seccion = document.getElementById('regalos');
     seccion.hidden = !esNavidad();
@@ -792,6 +819,7 @@ body.fiesta-pasada .secciones > .fiesta {order:5}
   document.addEventListener('DOMContentLoaded', () => {
     hidratar();
     pintarBarra();
+    pintarGuirnaldas();
     pintarRegalos();
     pintarSugeridas();
     pintarBoletinMes();
@@ -825,7 +853,11 @@ body.fiesta-pasada .secciones > .fiesta {order:5}
   </div>
 </div>
 
+<svg class="guirnalda-defs" aria-hidden="true" width="0" height="0" focusable="false"><defs><pattern id="pat-guirnalda" width="200" height="46" patternUnits="userSpaceOnUse" patternTransform="scale(1.35)"><path class="rama" d="M0.0,9.0 Q100.0,41.0 200.0,9.0"/><ellipse class="hoja" cx="1.5" cy="12.9" rx="5.1" ry="1.7" transform="rotate(70 1.5 12.9)"/><ellipse class="hoja" cx="3.5" cy="6.6" rx="5.1" ry="1.7" transform="rotate(-34 3.5 6.6)"/><ellipse class="hoja" cx="7.4" cy="14.7" rx="5.1" ry="1.7" transform="rotate(69 7.4 14.7)"/><ellipse class="hoja" cx="9.3" cy="8.4" rx="5.1" ry="1.7" transform="rotate(-35 9.3 8.4)"/><ellipse class="hoja" cx="13.4" cy="16.4" rx="5.1" ry="1.7" transform="rotate(68 13.4 16.4)"/><ellipse class="hoja" cx="15.2" cy="10.1" rx="5.1" ry="1.7" transform="rotate(-36 15.2 10.1)"/><ellipse class="hoja" cx="19.3" cy="18.0" rx="5.1" ry="1.7" transform="rotate(67 19.3 18.0)"/><ellipse class="hoja" cx="21.0" cy="11.6" rx="5.1" ry="1.7" transform="rotate(-37 21.0 11.6)"/><ellipse class="hoja" cx="25.3" cy="19.5" rx="5.1" ry="1.7" transform="rotate(66 25.3 19.5)"/><ellipse class="hoja" cx="26.8" cy="13.0" rx="5.1" ry="1.7" transform="rotate(-38 26.8 13.0)"/><ellipse class="hoja" cx="31.2" cy="20.8" rx="5.1" ry="1.7" transform="rotate(65 31.2 20.8)"/><ellipse class="hoja" cx="32.7" cy="14.4" rx="5.1" ry="1.7" transform="rotate(-39 32.7 14.4)"/><ellipse class="hoja" cx="37.2" cy="22.1" rx="5.1" ry="1.7" transform="rotate(64 37.2 22.1)"/><ellipse class="hoja" cx="38.5" cy="15.6" rx="5.1" ry="1.7" transform="rotate(-40 38.5 15.6)"/><ellipse class="hoja" cx="43.1" cy="23.2" rx="5.1" ry="1.7" transform="rotate(63 43.1 23.2)"/><ellipse class="hoja" cx="44.3" cy="16.7" rx="5.1" ry="1.7" transform="rotate(-41 44.3 16.7)"/><ellipse class="hoja" cx="49.1" cy="24.2" rx="5.1" ry="1.7" transform="rotate(62 49.1 24.2)"/><ellipse class="hoja" cx="50.2" cy="17.7" rx="5.1" ry="1.7" transform="rotate(-42 50.2 17.7)"/><ellipse class="hoja" cx="55.0" cy="25.1" rx="5.1" ry="1.7" transform="rotate(61 55.0 25.1)"/><ellipse class="hoja" cx="56.0" cy="18.6" rx="5.1" ry="1.7" transform="rotate(-43 56.0 18.6)"/><ellipse class="hoja" cx="61.0" cy="25.9" rx="5.1" ry="1.7" transform="rotate(60 61.0 25.9)"/><ellipse class="hoja" cx="61.8" cy="19.3" rx="5.1" ry="1.7" transform="rotate(-44 61.8 19.3)"/><ellipse class="hoja" cx="66.9" cy="26.6" rx="5.1" ry="1.7" transform="rotate(58 66.9 26.6)"/><ellipse class="hoja" cx="67.6" cy="20.0" rx="5.1" ry="1.7" transform="rotate(-46 67.6 20.0)"/><ellipse class="hoja" cx="72.9" cy="27.2" rx="5.1" ry="1.7" transform="rotate(57 72.9 27.2)"/><ellipse class="hoja" cx="73.5" cy="20.6" rx="5.1" ry="1.7" transform="rotate(-47 73.5 20.6)"/><ellipse class="hoja" cx="78.8" cy="27.6" rx="5.1" ry="1.7" transform="rotate(56 78.8 27.6)"/><ellipse class="hoja" cx="79.3" cy="21.0" rx="5.1" ry="1.7" transform="rotate(-48 79.3 21.0)"/><ellipse class="hoja" cx="84.7" cy="28.0" rx="5.1" ry="1.7" transform="rotate(55 84.7 28.0)"/><ellipse class="hoja" cx="85.1" cy="21.3" rx="5.1" ry="1.7" transform="rotate(-49 85.1 21.3)"/><ellipse class="hoja" cx="90.7" cy="28.2" rx="5.1" ry="1.7" transform="rotate(54 90.7 28.2)"/><ellipse class="hoja" cx="90.9" cy="21.6" rx="5.1" ry="1.7" transform="rotate(-50 90.9 21.6)"/><ellipse class="hoja" cx="96.6" cy="28.3" rx="5.1" ry="1.7" transform="rotate(53 96.6 28.3)"/><ellipse class="hoja" cx="96.8" cy="21.7" rx="5.1" ry="1.7" transform="rotate(-51 96.8 21.7)"/><ellipse class="hoja" cx="102.6" cy="28.3" rx="5.1" ry="1.7" transform="rotate(52 102.6 28.3)"/><ellipse class="hoja" cx="102.6" cy="21.7" rx="5.1" ry="1.7" transform="rotate(-52 102.6 21.7)"/><ellipse class="hoja" cx="108.5" cy="28.2" rx="5.1" ry="1.7" transform="rotate(51 108.5 28.2)"/><ellipse class="hoja" cx="108.4" cy="21.6" rx="5.1" ry="1.7" transform="rotate(-53 108.4 21.6)"/><ellipse class="hoja" cx="114.5" cy="28.0" rx="5.1" ry="1.7" transform="rotate(50 114.5 28.0)"/><ellipse class="hoja" cx="114.2" cy="21.4" rx="5.1" ry="1.7" transform="rotate(-54 114.2 21.4)"/><ellipse class="hoja" cx="120.4" cy="27.7" rx="5.1" ry="1.7" transform="rotate(49 120.4 27.7)"/><ellipse class="hoja" cx="120.0" cy="21.1" rx="5.1" ry="1.7" transform="rotate(-55 120.0 21.1)"/><ellipse class="hoja" cx="126.4" cy="27.2" rx="5.1" ry="1.7" transform="rotate(48 126.4 27.2)"/><ellipse class="hoja" cx="125.9" cy="20.6" rx="5.1" ry="1.7" transform="rotate(-56 125.9 20.6)"/><ellipse class="hoja" cx="132.3" cy="26.7" rx="5.1" ry="1.7" transform="rotate(47 132.3 26.7)"/><ellipse class="hoja" cx="131.7" cy="20.1" rx="5.1" ry="1.7" transform="rotate(-57 131.7 20.1)"/><ellipse class="hoja" cx="138.2" cy="26.0" rx="5.1" ry="1.7" transform="rotate(46 138.2 26.0)"/><ellipse class="hoja" cx="137.5" cy="19.4" rx="5.1" ry="1.7" transform="rotate(-58 137.5 19.4)"/><ellipse class="hoja" cx="144.2" cy="25.2" rx="5.1" ry="1.7" transform="rotate(44 144.2 25.2)"/><ellipse class="hoja" cx="143.3" cy="18.7" rx="5.1" ry="1.7" transform="rotate(-60 143.3 18.7)"/><ellipse class="hoja" cx="150.1" cy="24.3" rx="5.1" ry="1.7" transform="rotate(43 150.1 24.3)"/><ellipse class="hoja" cx="149.1" cy="17.8" rx="5.1" ry="1.7" transform="rotate(-61 149.1 17.8)"/><ellipse class="hoja" cx="156.0" cy="23.3" rx="5.1" ry="1.7" transform="rotate(42 156.0 23.3)"/><ellipse class="hoja" cx="154.9" cy="16.8" rx="5.1" ry="1.7" transform="rotate(-62 154.9 16.8)"/><ellipse class="hoja" cx="162.0" cy="22.2" rx="5.1" ry="1.7" transform="rotate(41 162.0 22.2)"/><ellipse class="hoja" cx="160.8" cy="15.7" rx="5.1" ry="1.7" transform="rotate(-63 160.8 15.7)"/><ellipse class="hoja" cx="167.9" cy="21.0" rx="5.1" ry="1.7" transform="rotate(40 167.9 21.0)"/><ellipse class="hoja" cx="166.6" cy="14.5" rx="5.1" ry="1.7" transform="rotate(-64 166.6 14.5)"/><ellipse class="hoja" cx="173.8" cy="19.7" rx="5.1" ry="1.7" transform="rotate(39 173.8 19.7)"/><ellipse class="hoja" cx="172.4" cy="13.2" rx="5.1" ry="1.7" transform="rotate(-65 172.4 13.2)"/><ellipse class="hoja" cx="179.8" cy="18.2" rx="5.1" ry="1.7" transform="rotate(38 179.8 18.2)"/><ellipse class="hoja" cx="178.2" cy="11.8" rx="5.1" ry="1.7" transform="rotate(-66 178.2 11.8)"/><ellipse class="hoja" cx="185.7" cy="16.7" rx="5.1" ry="1.7" transform="rotate(37 185.7 16.7)"/><ellipse class="hoja" cx="184.0" cy="10.3" rx="5.1" ry="1.7" transform="rotate(-67 184.0 10.3)"/><ellipse class="hoja" cx="191.6" cy="15.0" rx="5.1" ry="1.7" transform="rotate(36 191.6 15.0)"/><ellipse class="hoja" cx="189.8" cy="8.7" rx="5.1" ry="1.7" transform="rotate(-68 189.8 8.7)"/><ellipse class="hoja" cx="197.5" cy="13.3" rx="5.1" ry="1.7" transform="rotate(35 197.5 13.3)"/><ellipse class="hoja" cx="195.6" cy="6.9" rx="5.1" ry="1.7" transform="rotate(-69 195.6 6.9)"/><ellipse class="hoja" cx="203.5" cy="11.4" rx="5.1" ry="1.7" transform="rotate(34 203.5 11.4)"/><ellipse class="hoja" cx="201.5" cy="5.1" rx="5.1" ry="1.7" transform="rotate(-70 201.5 5.1)"/><circle class="baya" cx="34.0" cy="23.2" r="2.3"/><circle class="baya" cx="100.0" cy="30.2" r="2.3"/><circle class="baya" cx="166.0" cy="23.2" r="2.3"/></pattern></defs></svg>
+
 <main class="secciones">
+<svg class="guirnalda" aria-hidden="true" hidden><rect width="100%" height="64" fill="url(#pat-guirnalda)"></rect></svg>
+
 <section class="hero">
   <div class="env">
     <div class="col">
@@ -846,6 +878,8 @@ body.fiesta-pasada .secciones > .fiesta {order:5}
     <figure><img src="img/espacio/fachada.jpg" alt="Fachada de la librería con el banco delante"></figure>
   </div>
 </section>
+
+<svg class="guirnalda abajo" aria-hidden="true" hidden><rect width="100%" height="64" fill="url(#pat-guirnalda)"></rect></svg>
 
 <div class="galeria">
   <figure class="c5 fa"><img src="img/espacio/mostrador.jpg" alt="El mostrador y la mesa de novedades" loading="lazy"></figure>
