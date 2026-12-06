@@ -386,29 +386,35 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
   // La agenda se filtra sola: las fechas pasadas no se muestran, y cuando
   // no queda ninguna la sección lo dice en vez de enseñar una lista vieja.
   const BOLETIN_MES = {
-    titulo: "Noviembre 2026",
-    intro: "Este mes nos acercamos a la memoria histórica y familiar, al folklore y a las tradiciones como espacios de resistencia. Tres obras para profundizar, y la agenda de siempre.",
+    titulo: "Diciembre 2026",
+    intro: "Diciembre es un mes nostálgico y sensible: una retrospectiva del año, una limpieza, la lista de regalos pendiente. Tres ediciones especiales para resolverla sin volverse loco, y una agenda que no para hasta el 26.",
     eventos: [
-      { fecha: "2026-11-10", titulo: "Presentación: Ganado del señor", detalle: "Poemario de Rosa Alice Branco", hora: "19:00" },
-      { fecha: "2026-11-12", titulo: "Concierto: Torga", detalle: "En la sala del fondo", hora: "19:00" },
-      { fecha: "2026-11-14", titulo: "Cuentacuentos", detalle: "Con Maite Zamora", hora: "12:00" },
-      { fecha: "2026-11-14", titulo: "Cineclub: El sueño eterno", detalle: "Con José Pirracas", hora: "18:00" },
-      { fecha: "2026-11-19", titulo: "Presentación: Más lejos que la capital", detalle: "De Max Römer", hora: "19:00" },
-      { fecha: "2026-11-20", titulo: "Presentación: El diálogo oblicuo", detalle: "De Nancy Calomarde", hora: "19:00" },
-      { fecha: "2026-11-26", titulo: "Lecturas dramatizadas a primera vista", detalle: "La piedra oscura, de Alberto Conejero, con Nayarit Fuentes", hora: "18:00" },
-      { fecha: "2026-11-27", titulo: "Presentación: El arte y la palabra", detalle: "De Enrique Gismero", hora: "19:00" },
-      { fecha: "2026-11-28", titulo: "Cuentacuentos", detalle: "Con Maite Zamora", hora: "12:00" },
+      { fecha: "2026-12-01", titulo: "Presentación: Coser y cantar", detalle: "De Jorge Brioso", hora: "19:00" },
+      { fecha: "2026-12-02", titulo: "Club de lectura: Largo viaje hacia la noche", detalle: "De Eugene O'Neill, con el Teatro de la Abadía", hora: "17:30" },
+      { fecha: "2026-12-03", titulo: "Presentación: Historias con olor a pan", detalle: "De Mª Celeste Armas", hora: "19:00" },
+      { fecha: "2026-12-04", titulo: "Presentación: Leaven", detalle: "De Timothy Ryan Day", hora: "19:00" },
+      { fecha: "2026-12-09", titulo: "II Torneo de ajedrez", detalle: "Organiza Fernando Barbas", hora: "19:00" },
+      { fecha: "2026-12-10", titulo: "Presentación: Cuba no existe", detalle: "De José Antonio García Simón", hora: "19:00" },
+      { fecha: "2026-12-11", titulo: "Presentación: Los dinteles rotos", detalle: "De Juan Francisco Montalbán", hora: "19:00" },
+      { fecha: "2026-12-12", titulo: "Cuentacuentos", detalle: "Con Maite Zamora", hora: "12:00" },
+      { fecha: "2026-12-12", titulo: "Presentación: Cómo entrar a una cárcel", detalle: "De Néstor Díaz de Villegas", hora: "19:00" },
+      { fecha: "2026-12-16", titulo: "Presentación: El último movimiento / Mitología de una mujer", detalle: "De Bianca Maité Cueva", hora: "19:00" },
+      { fecha: "2026-12-17", titulo: "Presentación: Colecciones de cuentos", detalle: "De Leopoldo Lugones", hora: "19:00" },
+      { fecha: "2026-12-18", titulo: "Presentación: Breve historia de Guinea Ecuatorial", detalle: "De Omar Freixa", hora: "19:00" },
+      { fecha: "2026-12-19", titulo: "Taller de decoupage", detalle: "Con Mara Rey", hora: "12:00" },
+      { fecha: "2026-12-19", titulo: "Cineclub: ¡Qué bello es vivir!", detalle: "Con José Pirracas", hora: "17:30", destacado: true },
+      { fecha: "2026-12-26", titulo: "Cuentacuentos", detalle: "Con Maite Zamora", hora: "12:00", destacado: true },
     ],
     libros: [
-      { img: "img/boletin/campesinos-y-senores.jpg", titulo: "Campesinos y señores",
-        autor: "Theodor Kallifatides", editorial: "Galaxia Gutenberg",
-        nota: "La ocupación nazi de Grecia y las huellas que la guerra deja en la vida cotidiana de quienes la padecen." },
-      { img: "img/boletin/soldados-de-salamina.jpg", titulo: "Soldados de Salamina",
-        autor: "Javier Cercas", editorial: "Cátedra",
-        nota: "Cercas parte de un hecho real de la Guerra Civil para explorar los límites entre historia, memoria y ficción." },
-      { img: "img/boletin/el-corazon-helado.jpg", titulo: "El corazón helado",
-        autor: "Almudena Grandes", editorial: "Tusquets",
-        nota: "Dos familias, dos generaciones y las heridas de una guerra que nunca terminó del todo." },
+      { img: "img/boletin/la-geomofa.jpg", titulo: "La Geomofa",
+        autor: "Sebastián Paduano", editorial: "",
+        nota: "Un archivo visual nacido de mirar el mundo con atención extrema: historia, geografía y curiosidades que conectan lugares aparentemente lejanos." },
+      { img: "img/boletin/cuentos-de-navidad.jpg", titulo: "Cuentos de Navidad",
+        autor: "Charles Dickens", editorial: "Penguin",
+        nota: "Scrooge, la Nochebuena y los tres espíritus. El clásico con el que se recupera la magia de estas fechas." },
+      { img: "img/boletin/clasicos-pack.jpg", titulo: "Los clásicos que hay que leer al menos una vez en la vida",
+        autor: "Estuche de 24 títulos", editorial: "",
+        nota: "De Sherlock Holmes a Virginia Woolf, de Poe a Dostoyevski. Veinticuatro puertas a universos distintos en una sola caja." },
     ],
   };
 
@@ -475,6 +481,10 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
       imagen: "img/espacio/newsletter-completo-2026-11.jpg",
       portada: "img/espacio/newsletter-portada-2026-11.jpg",
       pdf: "newsletter/2026-11.pdf" },
+    { id: "2026-12", titulo: "Diciembre 2026",
+      imagen: "img/espacio/newsletter-completo-2026-12.jpg",
+      portada: "img/espacio/newsletter-portada-2026-12.jpg",
+      pdf: "newsletter/2026-12.pdf" },
   ];
 
   const ALTA_BOLETIN = "https://4c26b6c3.sibforms.com/serve/MUIFAN_NrGp9TAZur-UMZvlCZm0ahmZJA0lI2rRy7vgQa7_XlBYjeJ8yV0W-JpYT-V-h_sq4oqQAF0I4hAGv051eDkSbSfairjDhyzjnZDyAWZGLi6spboJ6oJRmT8LX_J2MXAiLtUnb_0Ce2g7ouB-Qo41WavPxRLmZr3chSLV8JA2HMrGS4C0dwrTZU9bHxOSLluQB_zS1NxJRZw==";
@@ -567,7 +577,7 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
         <img src="${l.img}" alt="Portada de ${l.titulo}" loading="lazy">
         <div>
           <h3>${l.titulo}</h3>
-          <p class="autor">${l.autor} · ${l.editorial}</p>
+          <p class="autor">${l.editorial ? l.autor + " · " + l.editorial : l.autor}</p>
           <p class="nota">${l.nota}</p>
         </div>
       </div>`).join('');
