@@ -173,6 +173,25 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.06;letter-spacing:-.022em;color:
 /* Paleta propia, sacada del cartel que hizo la CM: crema #fffae6, verde
    #2d5b41 y amarillo #f2de6d. No sigue el modo claro/oscuro de la página a
    propósito — es una pieza gráfica, y cambiarle los colores la rompería. */
+/* ---------- regalos de Navidad ---------- */
+/* Todo este bloque vive entre NAVIDAD.desde y NAVIDAD.hasta y se retira solo:
+   una web con adornos de Navidad en febrero envejece peor que una sin ellos. */
+.regalos{background:#fffae6;color:#234a34;border-top:1px solid #e4dcc0;border-bottom:1px solid #e4dcc0}
+.regalos .env{padding:64px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:54px;align-items:center}
+.regalos .lab{color:#6b8a74}
+.regalos h2{color:#234a34;font-size:clamp(1.9rem,4.4vw,2.9rem);max-width:12ch;margin:14px 0 0}
+.regalos .texto{margin:20px 0 0;max-width:44ch;color:#3b5c48;font-size:1rem}
+.regalos .pie{margin:18px 0 0;max-width:44ch;color:#6b8a74;font-size:.9rem}
+.regalos .chips{display:flex;flex-wrap:wrap;gap:9px}
+.regalos .chips a{border:1px solid #e0d5a8;background:#fffdf3;color:#3b5c48;padding:11px 16px;
+  font-size:.88rem;text-decoration:none}
+.regalos .chips a:hover{border-color:#234a34;color:#234a34;background:#fff}
+.regalos .btn-regalo{display:inline-block;margin-top:24px;background:#234a34;color:#fffae6;
+  text-decoration:none;padding:13px 24px;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600}
+.regalos .btn-regalo:hover{background:#163023}
+
 .fiesta{background:#fffae6;color:#234a34;border-top:1px solid #e4dcc0;border-bottom:1px solid #e4dcc0}
 .fiesta .env{padding:72px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:54px;align-items:center}
 .fiesta .lab{color:#6b8a74}
@@ -214,14 +233,15 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.06;letter-spacing:-.022em;color:
 .secciones{display:flex;flex-direction:column}
 .secciones > .hero    {order:1}
 .secciones > .galeria {order:2}
-.secciones > .fiesta  {order:3}
-.secciones > .boletin {order:4}
-.secciones > .invita  {order:5}
-.secciones > .espacio {order:6}
+.secciones > .regalos {order:3}
+.secciones > .fiesta  {order:4}
+.secciones > .boletin {order:5}
+.secciones > .invita  {order:6}
+.secciones > .espacio {order:7}
 /* pasado el evento, la fiesta deja de ser "lo que viene" y baja por
    debajo del boletín, que sí se renueva todos los meses */
-body.fiesta-pasada .secciones > .boletin{order:3}
-body.fiesta-pasada .secciones > .fiesta {order:4}
+body.fiesta-pasada .secciones > .boletin{order:4}
+body.fiesta-pasada .secciones > .fiesta {order:5}
 
 /* ---------- barra de dirección y horario ---------- */
 .barra-sitio{background:var(--tinte);border-bottom:1px solid var(--linea)}
@@ -233,6 +253,7 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
 .barra-sitio .estado{color:var(--fg-2);display:inline-flex;align-items:center;gap:7px}
 .barra-sitio .punto{width:7px;height:7px;border-radius:50%;background:var(--fg-2);flex:0 0 auto}
 .barra-sitio .abierto .punto{background:#2e9e63}
+.barra-sitio .festivo{color:var(--naranja);font-weight:600}
 
 /* ---------- invitación al librero ---------- */
 /* Los fondos alternan a lo largo de la página — papel, fotos, crema, verde
@@ -253,6 +274,9 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
 .invita .btn{margin-top:18px;display:inline-block}
 
 @media(max-width:900px){
+  .regalos .env{grid-template-columns:1fr;gap:26px;padding-top:54px;padding-bottom:54px}
+  .regalos h2{max-width:none}
+  .regalos .texto,.regalos .pie{max-width:none}
   .invita .env{grid-template-columns:1fr;gap:28px;padding-top:54px;padding-bottom:54px}
   .invita h2{max-width:none}
   .invita .texto{max-width:none}
@@ -261,7 +285,7 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
 /* ---------- teléfono ---------- */
 @media(max-width:700px){
   .env{padding:0 20px}
-  .espacio .env,.boletin .env,.invita .env,.fiesta .env,
+  .espacio .env,.boletin .env,.invita .env,.fiesta .env,.regalos .env,
   .pie-sitio .env,.nav .env,.hero .env{padding-left:20px;padding-right:20px}
 
   /* una frase entera puede no entrar en una línea de 390 px */
@@ -310,6 +334,7 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
   .espacio .fondo{display:none}
   .ver-recorrido{width:100%;justify-content:center}
   .acciones .btn{flex:1 1 100%;text-align:center}
+  .regalos .btn-regalo{display:block;text-align:center}
   .alta{max-width:none}
   .portada a.tapa{max-height:none}
   .portada{max-width:320px}
@@ -373,6 +398,32 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
   };
 
   // ---------- cinta de anuncios ----------
+  // La Navidad entra y sale sola. Fuera de estas fechas la web vuelve a ser
+  // la de siempre sin que nadie tenga que acordarse de quitar nada.
+  const NAVIDAD = {
+    desde:   "2026-12-01",
+    hasta:   "2027-01-07",
+    cerrado: ["2026-12-25", "2027-01-01"],
+    aviso:   "Cerrado el 25 de diciembre y el 1 de enero",
+  };
+
+  const CINTA_NAVIDAD = [
+    "Cineclub de Navidad: ¡Qué bello es vivir! · 19 de diciembre",
+    "¿No sabes qué regalar? Dinos para quién es y te lo elegimos",
+    "Cuentacuentos los sábados a las 12",
+    "Cerrado el 25 de diciembre y el 1 de enero",
+  ];
+
+  // Cada una abre el chat con la pregunta ya escrita.
+  const REGALOS = [
+    "Un regalo para alguien que ya lo ha leído todo",
+    "Un regalo para un niño de 3 a 7 años",
+    "Una edición bonita para regalar",
+    "Un regalo por menos de 20 €",
+    "Un libro para alguien que no lee mucho",
+  ];
+  const REGALO_PRINCIPAL = "Quiero hacer un regalo de Navidad, ¿me ayudáis a elegir?";
+
   const CINTA = [
     "Cuentacuentos los sábados a las 12",
     "Club de lectura con el Teatro de la Abadía",
@@ -492,6 +543,17 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves",
                 "viernes", "sábado"];
 
+  function iso(d) {
+    return d.getFullYear() + "-" +
+           String(d.getMonth() + 1).padStart(2, "0") + "-" +
+           String(d.getDate()).padStart(2, "0");
+  }
+
+  function esNavidad(ahora = new Date()) {
+    const hoy = iso(ahora);
+    return hoy >= NAVIDAD.desde && hoy <= NAVIDAD.hasta;
+  }
+
   function hhmm(h) {
     return String(h).padStart(2, "0") + ":00";
   }
@@ -501,7 +563,8 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
   // horario en las constantes cambia también esta barra.
   function estadoAhora(ahora = new Date()) {
     const h = LIBRERIA.horario;
-    const hoyAbre = h.dias_abre.includes(ahora.getDay());
+    const festivo = (d) => NAVIDAD.cerrado.includes(iso(d));
+    const hoyAbre = h.dias_abre.includes(ahora.getDay()) && !festivo(ahora);
     const minutos = ahora.getHours() * 60 + ahora.getMinutes();
 
     if (hoyAbre) {
@@ -515,14 +578,14 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
       }
     }
 
-    // buscamos el próximo día que abrimos
-    for (let i = 1; i <= 7; i++) {
-      const d = (ahora.getDay() + i) % 7;
-      if (h.dias_abre.includes(d)) {
-        const cuando = i === 1 ? "mañana" : `el ${DIAS[d]}`;
-        return { abierto: false,
-                 texto: `Cerrado · abrimos ${cuando} a las ${hhmm(h.tramos[0][0])}` };
-      }
+    // buscamos el próximo día que abrimos, saltando los festivos
+    for (let i = 1; i <= 14; i++) {
+      const d = new Date(ahora);
+      d.setDate(d.getDate() + i);
+      if (!h.dias_abre.includes(d.getDay()) || festivo(d)) continue;
+      const cuando = i === 1 ? "mañana" : `el ${DIAS[d.getDay()]}`;
+      return { abierto: false,
+               texto: `Cerrado · abrimos ${cuando} a las ${hhmm(h.tramos[0][0])}` };
     }
     return { abierto: false, texto: "" };
   }
@@ -535,6 +598,21 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
     const estado = estadoAhora();
     document.getElementById('barra-texto').textContent = estado.texto;
     document.getElementById('barra-estado').classList.toggle('abierto', estado.abierto);
+
+    const aviso = document.getElementById('barra-festivo');
+    aviso.hidden = !esNavidad();
+    aviso.textContent = NAVIDAD.aviso;
+  }
+
+  function pintarRegalos() {
+    const seccion = document.getElementById('regalos');
+    seccion.hidden = !esNavidad();
+    if (seccion.hidden) return;
+    document.getElementById('btn-regalo').href =
+      'chat.html?q=' + encodeURIComponent(REGALO_PRINCIPAL);
+    document.getElementById('chips-regalos').innerHTML = REGALOS
+      .map((t) => `<a href="chat.html?q=${encodeURIComponent(t)}">${t}</a>`)
+      .join('');
   }
 
   function pintarSugeridas() {
@@ -622,7 +700,7 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
 
   function hidratar() {
     // cinta: se repite dos veces seguidas para que el bucle no deje hueco
-    const anuncios = CINTA.slice();
+    const anuncios = (esNavidad() ? CINTA_NAVIDAD : CINTA).slice();
     if (FIESTA.activa && new Date() <= new Date(FIESTA.fecha_iso + "T23:59:59")) {
       anuncios.unshift(`${FIESTA.titulo} · ${FIESTA.fecha_texto}, ${FIESTA.hora}`);
     }
@@ -714,6 +792,7 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
   document.addEventListener('DOMContentLoaded', () => {
     hidratar();
     pintarBarra();
+    pintarRegalos();
     pintarSugeridas();
     pintarBoletinMes();
     if (FIESTA.activa) {
@@ -742,6 +821,7 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
   <div class="env">
     <a id="barra-maps" href="#" target="_blank" rel="noopener"></a>
     <span class="estado" id="barra-estado"><span class="punto"></span><span id="barra-texto"></span></span>
+    <span class="festivo" id="barra-festivo" hidden></span>
   </div>
 </div>
 
@@ -832,6 +912,21 @@ body.fiesta-pasada .secciones > .fiesta {order:4}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="regalos" id="regalos" hidden>
+  <div class="env">
+    <div>
+      <p class="lab">Diciembre en Arenales</p>
+      <h2>¿Qué le regalo?</h2>
+      <p class="texto">La pregunta de todos los años. Dinos para quién es —qué le gusta, qué ya
+      ha leído, cuánto te quieres gastar— y te lo elegimos nosotros. Es lo que mejor sabemos
+      hacer, y lo hacemos todo el año.</p>
+      <a class="btn-regalo" id="btn-regalo" href="chat.html">Que me ayuden a elegir</a>
+      <p class="pie">O pásate por la librería y lo hablamos en el mostrador, que para eso estamos.</p>
+    </div>
+    <div class="chips" id="chips-regalos"></div>
   </div>
 </section>
 
